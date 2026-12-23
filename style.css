@@ -1,0 +1,117 @@
+@font-face{font-family:Inter;font-weight:400;src:url(assets/inter-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:700;src:url(assets/inter-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:900;src:url(assets/inter-latin-900-normal.woff2);font-display:swap}
+@font-face{font-family:Rajdhani;font-weight:700;src:url(assets/rajdhani-latin-700-normal.woff2);font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:#070914;color:white;font:16px/1.6 Inter,Arial,sans-serif}
+.wrap{width:min(88%,1240px);margin:auto}
+a{color:#65c9ff;text-decoration:none}
+a:hover{color:white}
+.skip{position:absolute;left:-100vw}
+.skip:focus{left:5%;z-index:20;background:black}
+header{position:sticky;top:0;z-index:10;background:#070914f5;border-bottom:1px solid #ffffff16}
+.bar,nav,.logo,.actions,.btn,.label{display:flex;align-items:center}
+.bar{justify-content:space-between;gap:20px;min-height:76px}
+.logo{color:white;gap:10px;font:italic 900 21px Inter;letter-spacing:-1px}
+.logo b{color:#568dff}
+nav{gap:clamp(16px,3vw,46px)}
+nav a,footer a{font-size:14px;color:#c0c6db}
+nav a{padding:25px 0;position:relative}
+.active{color:white}
+.active:after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:3px;background:#448aff;box-shadow:0 0 14px #377cff}
+.btn{display:inline-flex;justify-content:center;gap:12px;background:linear-gradient(110deg,#286aff,#4854ef);color:white;font-size:15px;font-weight:700;padding:15px 23px;border-radius:9px;box-shadow:0 6px 32px #224cff40;transition:.2s}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.18)}
+.win{width:17px;height:17px;background:conic-gradient(white 0 0);clip-path:polygon(0 0,46% 0,46% 100%,0 100%,0 54%,100% 54%,100% 100%,54% 100%,54% 0,100% 0,100% 46%,0 46%)}
+.small{font-size:14px;padding:10px 18px}
+button{cursor:pointer;border:none;background:none;color:white;font-size:26px}
+.menu{display:none}
+#home{position:relative;isolation:isolate;overflow:hidden}
+#home:before,#home:after{content:'';position:absolute;inset:0;z-index:-1}
+#home:before{background:url(assets/art.png) 85% top/auto 226% no-repeat;animation:arrive 1.2s ease-out}
+#home:after{background:linear-gradient(0deg,#070914,transparent 27%),linear-gradient(90deg,#070914 0%,#070914ee 16%,#070914aa 37%,transparent 70%)}
+.intro{padding:clamp(76px,7vw,120px) 0 clamp(90px,8vw,144px);animation:rise .65s ease-out}
+.label,.copy small{font:bold 15px Rajdhani;text-transform:uppercase;letter-spacing:2.6px;color:#73dbff;gap:14px}
+em{width:23px;height:14px;transform:skew(-24deg);background:repeating-linear-gradient(90deg,#4f8eff 0 5px,transparent 5px 8px)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;letter-spacing:-.05em;line-height:1;text-transform:uppercase;font-style:italic}
+h1{font-size:clamp(64px,7vw,108px);margin:23px 0;line-height:.97}
+h1 span{background:linear-gradient(105deg,#4879ff 15%,#44e4ff);background-clip:text;color:transparent}
+p,article,small{color:#b5bfd7}
+.intro p{max-width:480px;font-size:18px;color:#d3dcf1}
+.actions{margin-top:32px;gap:15px}
+.ghost{background:#10152ac9;border:1px solid #ffffff42;box-shadow:none;padding:14px 22px}
+.ghost span{color:#71dcff}
+.block{padding:48px 0 70px}
+#games{padding-top:24px}
+h2{font-size:clamp(32px,3.5vw,52px);margin:14px 0 32px}
+.grid,.features{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.card{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;aspect-ratio:.81;border:1px solid #ffffff2b;transition:.3s;color:white}
+.cover,.card:after{position:absolute;inset:0;z-index:-1;transition:.5s}
+.cover{background:url(assets/art.png) var(--pos)/400% auto}
+.card:first-child .cover{background-size:auto 230%}
+.card:after{content:'';background:linear-gradient(transparent 35%,#080b19fa)}
+.card:hover{transform:translateY(-6px);border-color:#5acfff}
+.card:hover .cover{transform:scale(1.06)}
+.copy{position:absolute;bottom:7%;left:8%}
+.copy small{font-size:12px}
+strong{display:block;font:700 clamp(18px,1.9vw,30px) Rajdhani}
+.arrow{position:absolute;right:10px;top:10px;border-radius:50%;background:#06091bcc;width:32px;line-height:32px;text-align:center}
+.features{grid-template-columns:repeat(3,1fr)}
+article,dialog{background:#101426;border:1px solid #242943;border-radius:16px;padding:28px}
+kbd{display:inline-block;color:#6fdfff;font:bold 16px monospace;border:1px solid #4879fb;border-bottom-width:4px;border-radius:7px;padding:6px 10px}
+h3{color:white;font-size:21px;margin:18px 0 8px}
+#download,#contact{text-align:center}
+#download{background:radial-gradient(ellipse at bottom,#173892,#10152c 75%);border-radius:22px;padding:56px 20px}
+#download .btn{margin:24px 0 12px}
+#download small{display:block}
+#contact p{margin:0 auto 15px;max-width:540px}
+footer{border-top:1px solid #232842}
+footer small{margin-right:auto}
+dialog{width:min(92%,1000px);padding:0;color:white}
+dialog::backdrop{background:#020311dc;backdrop-filter:blur(6px)}
+dialog img{width:100%;display:block}
+dialog .bar,dialog p{padding:16px 24px}
+dialog h3{margin:0}
+dialog[open]{animation:rise .25s ease-out}
+body:has(dialog[open]){overflow:hidden}
+.policy{max-width:760px;overflow-wrap:anywhere}
+.policy h1{font-size:clamp(36px,6vw,68px)}
+.policy h2{font:700 24px Inter;text-transform:none;letter-spacing:-1px;margin:36px 0 10px}
+.policy p{margin:14px 0}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes arrive{from{transform:scale(1.04)}}
+@media(max-width:960px){
+.menu{display:block}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#0c1021;padding:14px 6%}
+nav.open{display:grid;gap:0}
+nav a{padding:12px}
+.small{margin-left:auto}
+.grid{grid-template-columns:repeat(3,1fr)}
+.features{grid-template-columns:1fr}
+#home:before{background-position:78% top}
+#home:after{background:linear-gradient(0deg,#070914,transparent),linear-gradient(90deg,#070914ed,transparent)}
+}
+@media(max-width:680px){
+.wrap{width:90%}
+.bar{gap:10px;min-height:64px}
+.logo{font-size:17px;gap:5px}
+.logo img{width:29px}
+.small{font-size:12px;padding:8px 10px;gap:6px}
+.small i{display:none}
+#home:before{height:68vw;background-position:89% top}
+#home:after{background:linear-gradient(transparent 18vw,#070914 68vw)}
+.intro{padding:48vw 0 34px}
+h1{font-size:14vw;margin:16px 0}
+.intro p{font-size:16px}
+.actions{align-items:stretch;flex-direction:column;margin-top:22px;gap:10px}
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.card:last-child{grid-column:span 2;aspect-ratio:2}
+.block{padding-bottom:36px}
+footer .bar{flex-wrap:wrap;padding:24px 0}
+footer small{width:48%;margin:0}
+.label{font-size:13px}
+}
+@media(max-width:365px){.small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+h1,h2{word-spacing:.09em}.win{clip-path:none;background:linear-gradient(90deg,white 46%,transparent 46% 54%,white 54%);mask:linear-gradient(black 46%,transparent 46% 54%,black 54%)}
